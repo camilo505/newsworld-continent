@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="News World Continent – latest world and Poland news: politics, wars, economy, technology, sports, entertainment, health, and science. Plus real-time weather from all continents!">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="News World Continent" />
+    <meta property="og:description" content="Latest global & Poland news + real-time weather from every continent. Politics, wars, tech, sports and more – all in one place!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://camil505.github.io/news-world-continent/" />
+    <meta property="og:image" content="https://camil505.github.io/news-world-continent/preview.jpg" /> <!-- Opcjonalnie dodaj później obrazek preview.jpg -->
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3212/3212329.png" type="image/png"> <!-- Ładny globus -->
+
+    <title>News World Continent</title>
+    <link rel="stylesheet" href="https://weatherwidget.io/css/w.css" />
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --text: #212529;
+            --header-bg: linear-gradient(135deg, #007bff, #ff416c);
+            --header-text: #fff;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --accent: #ff416c;
+            --ad-bg: #e9ecef;
+            --search-bg: rgba(255,255,255,0.3); /* nowe */
+            --search-text: #fff;
+            --search-placeholder: #eee;
+        }
+        [data-theme="dark"] {
+            --bg: #121212;
+            --text: #e9ecef;
+            --header-bg: linear-gradient(135deg, #1e3c72, #2a5298);
+            --header-text: #ffd200;
+            --card-bg: #1e1e1e;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            --accent: #ff6584;
+            --ad-bg: #2c2c2c;
+            --search-bg: rgba(255,255,255,0.15);
+            --search-text: #fff;
+            --search-placeholder: #bbb;
+        }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; transition: all 0.3s; }
+        header { background: var(--header-bg); color: var(--header-text); padding: 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 36px; font-weight: bold; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        nav { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; flex-grow: 1; margin: 15px 0; }
+        .category-btn { background: rgba(255,255,255,0.2); border: none; color: var(--header-text); font-size: 18px; cursor: pointer; padding: 12px 20px; border-radius: 30px; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+        .category-btn:hover { background: rgba(255,255,255,0.4); transform: scale(1.05); }
+        .category-btn.active { background: #ffd200; color: #000; font-weight: bold; }
+
+        .controls { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .search-container { display: flex; align-items: center; background: var(--search-bg); border-radius: 30px; padding: 8px 20px; transition: all 0.3s; }
+        .search-container input { background: none; border: none; color: var(--search-text); font-size: 16px; width: 220px; outline: none; }
+        .search-container input::placeholder { color: var(--search-placeholder); }
+        .search-btn { background: none; border: none; color: var(--header-text); font-size: 24px; cursor: pointer; }
+
+        .toggle-group { display: flex; align-items: center; gap: 15px; }
+        .toggle-label { font-size: 15px; color: #eee; }
+        .switch { position: relative; display: inline-block; width: 56px; height: 30px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 24px; width: 24px; left: 3px; bottom: 3px; background: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background: #ffd200; }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        main { max-width: 1400px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-size: 40px; text-align: center; margin-bottom: 40px; background: linear-gradient(90deg, #007bff, #ff416c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
+        .news-item { background: var(--card-bg); border-radius: 15px; overflow: hidden; box-shadow: var(--card-shadow); transition: all 0.3s; }
+        .news-item:hover { transform: translateY(-10px); }
+        .news-item img { width: 100%; height: 240px; object-fit: cover; loading: lazy; }
+        .news-content { padding: 25px; }
+        .news-content h2 { font-size: 22px; margin: 0 0 15px; color: var(--accent); }
+        .news-content p { font-size: 16px; color: #666; margin: 0 0 20px; }
+        .news-content a { color: var(--accent); text-decoration: none; font-weight: bold; font-size: 16px; }
+        .ad-banner { background: var(--ad-bg); border: 2px dashed #aaa; padding: 40px; text-align: center; font-style: italic; color: #777; border-radius: 15px; font-size: 18px; margin: 20px auto; max-width: 1200px; }
+        #loading { text-align: center; font-size: 24px; padding: 60px; color: var(--accent); display: none; }
+
+        #weather-section { display: none; }
+        #weather-section.active { display: block; }
+        #news-content.hidden { display: none; }
+        .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .weather-title { text-align: center; font-size: 36px; margin-bottom: 20px; }
+
+        @media (max-width: 768px) {
+            nav { gap: 15px; }
+            .category-btn { font-size: 16px; padding: 10px 15px; }
+            .weather-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">News World Continent</div>
+        
+        <nav id="categories" aria-label="Nawigacja kategorii">
+            <button class="category-btn active" data-category="general" aria-label="Główne wiadomości">📰 Main</button>
+            <button class="category-btn" data-category="general" aria-label="Wiadomości światowe">🌍 World</button>
+            <button class="category-btn" data-category="general" aria-label="Wiadomości o wojnach">💥 Wars</button>
+            <button class="category-btn" data-category="business" aria-label="Polityka">🤑 Politics</button>
+            <button class="category-btn" data-category="business" aria-label="Gospodarka">💰 Economy</button>
+            <button class="category-btn" data-category="technology" aria-label="Technologia">💻 Technology</button>
+            <button class="category-btn" data-category="sports" aria-label="Sport">⚽ Sport</button>
+            <button class="category-btn" data-category="entertainment" aria-label="Rozrywka">🎬 Entertainment</button>
+            <button class="category-btn" data-category="entertainment" aria-label="Muzyka i rap">🎶 Music/Rap</button>
+            <button class="category-btn" data-category="health" aria-label="Zdrowie">❤️ Health</button>
+            <button class="category-btn" data-category="science" aria-label="Nauka">🔬 Science</button>
+            <button class="category-btn" id="weather-btn" aria-label="Pogoda">⛅ Weather</button>
+        </nav>
+
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search news..." aria-label="Wyszukaj wiadomości">
+                <button class="search-btn" id="search-btn" aria-label="Szukaj">🔍</button>
+            </div>
+
+            <div class="toggle-group">
+                <span class="toggle-label">World</span>
+                <label class="switch" aria-label="Przełącz na wiadomości z Polski">
+                    <input type="checkbox" id="country-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">Poland</span>
+            </div>
+
+            <label class="switch" aria-label="Przełącz tryb ciemny/jasny">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+
+    <div class="ad-banner">Top Ad Banner</div>
+
+    <main>
+        <div id="news-content">
+            <h1 id="category-title">Main / World / Wars</h1>
+            <div id="loading">Loading news (max 20s)...</div>
+            <div id="news-grid"></div>
+            <div class="ad-banner">Mid Ad</div>
+        </div>
+
+        <div id="weather-section">
+            <h1 class="weather-title">🌡️ World Weather – Current Conditions</h1>
+            <div class="weather-grid">
+                <div class="weatherwidget-io" data-location="Warsaw, Poland" data-label="Warsaw (Europe)" data-theme="dark" data-unit="c"></div>
+                <div class="weatherwidget-io" data-location="New York, USA" data-label="New York (North America)" data-theme="dark" data-unit="c"></div>
+                <div class="weatherwidget-io" data-location="Buenos Aires, Argentina" data-label="Buenos Aires (South America)" data-theme="dark" data-unit="c"></div>
+                <div class="weatherwidget-io" data-location="Tokyo, Japan" data-label="Tokyo (Asia)" data-theme="dark" data-unit="c"></div>
+                <div class="weatherwidget-io" data-location="Cairo, Egypt" data-label="Cairo (Africa)" data-theme="dark" data-unit="c"></div>
+                <div class="weatherwidget-io" data-location="Sydney, Australia" data-label="Sydney (Oceania)" data-theme="dark" data-unit="c"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="ad-banner">Bottom Ad</div>
+
+    <script src="https://weatherwidget.io/js/w.js" async></script>
+    <script>
+        const baseUrl = 'https://saurav.tech/NewsAPI/top-headlines/category/';
+        let country = 'us.json';
+
+        const categories = document.querySelectorAll('.category-btn');
+        const newsGrid = document.getElementById('news-grid');
+        const loading = document.getElementById('loading');
+        const categoryTitle = document.getElementById('category-title');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const countryToggle = document.getElementById('country-toggle');
+        const themeToggle = document.getElementById('theme-toggle');
+        const weatherBtn = document.getElementById('weather-btn');
+        const weatherSection = document.getElementById('weather-section');
+        const newsContent = document.getElementById('news-content');
+
+        let currentCategory = 'general';
+        let currentQuery = '';
+        let autoRefreshInterval;
+
+        const categoryNames = {
+            general: 'Main / World / Wars',
+            business: 'Politics / Economy',
+            technology: 'Technology',
+            sports: 'Sport',
+            entertainment: 'Entertainment / Music / Rap',
+            health: 'Health',
+            science: 'Science'
+        };
+
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', saved);
+            themeToggle.checked = saved === 'dark';
+        }
+        themeToggle.addEventListener('change', () => {
+            const newTheme = themeToggle.checked ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+        initTheme();
+
+        countryToggle.addEventListener('change', () => {
+            country = countryToggle.checked ? 'pl.json' : 'us.json';
+            loadNews(currentCategory, currentQuery);
+        });
+
+        async function loadNews(category = currentCategory, query = '') {
+            loading.style.display = 'block';
+            newsGrid.innerHTML = '';
+            const timeout = setTimeout(() => {
+                loading.textContent = 'Timeout – try refresh';
+            }, 20000);
+
+            let url = query ? `https://saurav.tech/NewsAPI/everything/q=${encodeURIComponent(query)}.json` : `${baseUrl}${category}/${country}`;
+
+            try {
+                const response = await fetch(url);
+                clearTimeout(timeout);
+                const data = await response.json();
+
+                if (data.articles && data.articles.length > 0) {
+                    data.articles.slice(0, 15).forEach(article => {
+                        const item = document.createElement('div');
+                        item.classList.add('news-item');
+                        const imgAlt = article.title ? article.title : 'News thumbnail';
+                        item.innerHTML = `
+                            ${article.urlToImage ? `<img src="${article.urlToImage}" alt="${imgAlt}" loading="lazy">` : ''}
+                            <div class="news-content">
+                                <h2>${article.title}</h2>
+                                <p>${article.description || 'No description'}</p>
+                                <a href="${article.url}" target="_blank" rel="noopener noreferrer">Read more →</a>
+                            </div>
+                        `;
+                        newsGrid.appendChild(item);
+                    });
+                } else {
+                    newsGrid.innerHTML = '<p>No news found.</p>';
+                }
+            } catch (error) {
+                clearTimeout(timeout);
+                newsGrid.innerHTML = '<p>Error – check internet connection.</p>';
+            }
+            loading.style.display = 'none';
+        }
+
+        categories.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categories.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.category;
+                if (cat) {
+                    currentCategory = cat;
+                    currentQuery = '';
+                    searchInput.value = '';
+                    categoryTitle.textContent = categoryNames[cat] || 'News';
+                    newsContent.classList.remove('hidden');
+                    weatherSection.classList.remove('active');
+                    loadNews(cat);
+                }
+            });
+        });
+
+        weatherBtn.addEventListener('click', () => {
+            categories.forEach(b => b.classList.remove('active'));
+            weatherBtn.classList.add('active');
+            newsContent.classList.add('hidden');
+            weatherSection.classList.add('active');
+        });
+
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                currentQuery = query;
+                categories.forEach(b => b.classList.remove('active'));
+                categoryTitle.textContent = `Search: "${query}"`;
+                newsContent.classList.remove('hidden');
+                weatherSection.classList.remove('active');
+                loadNews(null, query);
+            }
+        }
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(); });
+
+        function startAutoRefresh() {
+            clearInterval(autoRefreshInterval);
+            autoRefreshInterval = setInterval(() => {
+                loadNews(currentCategory, currentQuery);
+            }, 3600000);
+        }
+        startAutoRefresh();
+
+        loadNews('general');
+    </script>
+</body>
+</html>
